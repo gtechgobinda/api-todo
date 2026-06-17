@@ -26,7 +26,18 @@ const addTask = async(req,res)=>{
   })
 }
 
+const getTasks = async(req,res)=>{
+  const db=await connection()
+  const collection=await db.collection(collectionName)
+  const tasks=await collection.find().toArray()
+  res.send({
+    message: "Tasks fetched successfully",
+    data: tasks
+  })
+}
+
 app.post("/add-task",addTask)
+app.get("/tasks",getTasks)
 
 app.post("/add-tsak",(req,res)=>{
   res.status(404).send({
